@@ -1,0 +1,26 @@
+rules_version = '2';
+// قواعد حماية ممهّد: انسخها كلها لـ Firebase Console ← Firestore Database ← Rules ← Publish.
+// - كل فرقة إلها حساب {unit}@mumahhid.app، وما بتقرا ولا بتكتب إلا الداتا يللي unitId تبعها هو فرقتها.
+// - أسماء القادة المسؤولين (heads) بتنقرا للكل (بتطلع بالصفحة الرئيسية)، وبس owner@mumahhid.app بيغيّرها.
+// - الترفيع: الفرقة بتقدر تنقل عنصر من عندها لفرقة تانية (members بس).
+// - أي شي تاني ممنوع.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function units() { return ['baraem', 'ashbal', 'akbar', 'bahhara', 'bariyya', 'jawwala']; }
+    function cols() { return ['members', 'meetings', 'programs', 'equipment', 'patrols', 'points']; }
+    function isUnit(u) { return request.auth != null && u in units() && request.auth.token.email == u + '@mumahhid.app'; }
+    function isOwner() { return request.auth != null && request.auth.token.email == 'owner@mumahhid.app'; }
+
+    match /heads/{u} {
+      allow read: if true;
+      allow write: if isOwner() && u in units();
+    }
+
+    match /{c}/{id} {
+      allow read, delete: if c in cols() && isUnit(resource.data.unitId);
+      allow create: if c in cols() && isUnit(request.resource.data.unitId);
+      allow update: if c in cols() && isUnit(resource.data.unitId)
+        && (isUnit(request.resource.data.unitId) || (c == 'members' && request.resource.data.unitId in units()));
+    }
+  }
+}

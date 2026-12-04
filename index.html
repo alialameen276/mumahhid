@@ -2,8 +2,24 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ممهّد</title>
+<meta name="description" content="ممهّد: دفتر القائد الكشفي">
+<meta name="theme-color" content="#F26A1B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ممهّد">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="ممهّد · دفتر القائد الكشفي">
+<meta property="og:description" content="دفتر القائد الكشفي: العناصر والحضور والبرنامج والتجهيزات">
+<meta property="og:image" content="img/icon-512.png">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js?v=2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=El+Messiri:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -169,7 +185,76 @@ td.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
 <div class="spin"><svg viewBox="0 0 240 240"><defs><pattern id="spxL" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(-38)"><rect width="8" height="8" fill="#F26A1B"/><rect width="2.8" height="8" fill="#FFFFFF"/></pattern><pattern id="spxR" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(38)"><rect width="8" height="8" fill="#F26A1B"/><rect width="2.8" height="8" fill="#FFFFFF"/></pattern><pattern id="spxl" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(-38)"><rect width="8" height="8" fill="#c65716"/><rect width="2.8" height="8" fill="#FFFFFF"/></pattern><pattern id="spxr" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(38)"><rect width="8" height="8" fill="#c65716"/><rect width="2.8" height="8" fill="#FFFFFF"/></pattern><linearGradient id="spxw" x1="0" x2="1"><stop offset="0" stop-color="#1A120D"/><stop offset=".4" stop-color="#4A3A30"/><stop offset="1" stop-color="#1A120D"/></linearGradient></defs><g class="rp" style="--d:0.00s"><path pathLength="1" d="M120 51 Q94 50 72 34" fill="none" stroke="#2B1A10" stroke-width="19" stroke-linecap="round"/><path pathLength="1" d="M120 51 Q94 50 72 34" fill="none" stroke="url(#spxl)" stroke-width="13" stroke-linecap="round"/></g><g class="rp" style="--d:0.00s"><path pathLength="1" d="M120 51 Q146 50 168 34" fill="none" stroke="#2B1A10" stroke-width="19" stroke-linecap="round"/><path pathLength="1" d="M120 51 Q146 50 168 34" fill="none" stroke="url(#spxr)" stroke-width="13" stroke-linecap="round"/></g><g class="rp" style="--d:0.35s"><path pathLength="1" d="M72 34 C74 84 96 124 116 150" fill="none" stroke="#2B1A10" stroke-width="21" stroke-linecap="round"/><path pathLength="1" d="M72 34 C74 84 96 124 116 150" fill="none" stroke="url(#spxL)" stroke-width="15" stroke-linecap="round"/></g><g class="rp" style="--d:0.35s"><path pathLength="1" d="M168 34 C166 84 144 124 124 150" fill="none" stroke="#2B1A10" stroke-width="21" stroke-linecap="round"/><path pathLength="1" d="M168 34 C166 84 144 124 124 150" fill="none" stroke="url(#spxR)" stroke-width="15" stroke-linecap="round"/></g><g class="rp" style="--d:1.00s"><path pathLength="1" d="M117 162 C114 186 110 206 104 228" fill="none" stroke="#2B1A10" stroke-width="21" stroke-linecap="round"/><path pathLength="1" d="M117 162 C114 186 110 206 104 228" fill="none" stroke="url(#spxL)" stroke-width="15" stroke-linecap="round"/></g><g class="rp" style="--d:1.00s"><path pathLength="1" d="M123 162 C126 186 130 206 136 228" fill="none" stroke="#2B1A10" stroke-width="21" stroke-linecap="round"/><path pathLength="1" d="M123 162 C126 186 130 206 136 228" fill="none" stroke="url(#spxR)" stroke-width="15" stroke-linecap="round"/></g><g class="ring"><ellipse cx="120" cy="174" rx="16" ry="4" fill="#2B1A10" opacity=".2"/><rect x="109" y="140" width="22" height="30" rx="6" fill="url(#spxw)" stroke="#120C08" stroke-width="3"/><path d="M114 145 L114 165" stroke="#7A685B" stroke-width="2.5" stroke-linecap="round"/></g></svg></div>
 <h1>ممهّد</h1><p>دفتر القائد الكشفي</p>
 </div>
-<script>{const sp=document.getElementById('splash');if(sp){let d=0;const hide=()=>{if(d)return;d=1;sp.classList.add('out');setTimeout(()=>sp.remove(),550)};sp.addEventListener('click',hide);const go=()=>{requestAnimationFrame(()=>sp.classList.add('go'));setTimeout(hide,3400)};if(document.readyState==='complete')go();else addEventListener('load',go);setTimeout(hide,9000)}}</script>
+<div id="guide" role="dialog" aria-modal="true" aria-labelledby="gt" hidden>
+<style>
+#guide{position:fixed;inset:0;z-index:90;background:#F8F1E3 repeating-linear-gradient(0deg,transparent 0 27px,rgba(43,26,16,.05) 27px 28px);overflow-y:auto;padding:max(24px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));display:flex;justify-content:center}
+#guide[hidden]{display:none}
+#guide .gin{width:min(460px,100%);margin:auto 0;text-align:center;animation:gIn .45s ease both}
+@keyframes gIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#guide .glogo{width:96px;height:96px;margin:0 auto 10px;border-radius:24px;overflow:hidden;border:2px dashed #D9C7A8;outline:4px solid #FFFDF8;box-shadow:0 8px 22px rgba(43,26,16,.12)}
+#guide .glogo img{display:block;width:100%;height:100%}
+#guide h2{font:700 30px/1.2 "El Messiri",serif;margin:6px 0 4px;color:#2B1A10}
+#guide .gsub{margin:0 0 18px;color:#5C4A3E}
+#guide ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;text-align:start}
+#guide li{display:flex;align-items:center;gap:12px;background:#FFFDF8;border:2px dashed #D9C7A8;border-radius:14px;padding:12px 14px}
+#guide li:nth-child(odd){rotate:-.5deg}#guide li:nth-child(even){rotate:.5deg}
+#guide li .gn{flex:none;width:32px;height:32px;border-radius:50%;background:#F26A1B;color:#2B1A10;display:grid;place-items:center;font:700 18px "El Messiri",serif}
+#guide li span{flex:1}
+#guide li svg{flex:none;width:30px;height:30px;color:#2B1A10;background:#F3E6C8;border-radius:8px;padding:4px}
+#guide .gnote{font-size:14px;color:#5C4A3E;margin:12px 4px 0}
+#guide .gbtns{display:grid;gap:8px;margin-top:18px}
+#guide .gbtns button{min-height:48px}
+#guide .strip{margin:0 0 18px}
+</style>
+<div class="gin">
+<div class="glogo"><img src="img/icon-192.png" alt=""></div>
+<h2 id="gt">ثبّت «ممهّد» على هاتفك</h2>
+<p class="gsub">ليفتح كتطبيق من الشاشة الرئيسية مباشرةً، بلا متصفح.</p>
+<div class="strip" aria-hidden="true"></div>
+<ol id="gsteps"></ol>
+<p class="gnote" id="gnote"></p>
+<div class="gbtns">
+<button class="btn org" id="ginstall" hidden>تثبيت التطبيق الآن</button>
+<button class="btn" id="gshare">مشاركة الرابط مع القادة</button>
+<button class="btn ghost" id="gdone">متابعة</button>
+</div>
+</div>
+</div>
+<script>{
+/* شاشة شرح التثبيت (طلب علي): بتطلع بعد الافتتاح، عالتلفون بس، أوّل مرّة. وفي زر بالصفحة الرئيسية بيرجّعها. */
+const G=document.getElementById('guide'),ua=navigator.userAgent;
+const IOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const AND=/Android/i.test(ua);
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ic={share:'<path d="M12 3 V15 M7.5 7.5 L12 3 L16.5 7.5 M6 11 H5 V21 H19 V11 H18"/>',plus:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8 V16 M8 12 H16"/>',ok:'<path d="M5 12.5 L10 17 L19 7"/>',dots:'<circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/>',phone:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18 H13"/>',bar:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9 H21 M16 7 H18"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[k]}</svg>`;
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!G.hidden)fill()});
+addEventListener('appinstalled',()=>{deferred=null;close()});
+function fill(){
+ const steps=IOS?[['share','اضغط زر <b>المشاركة</b> في شريط Safari (أسفل الشاشة أو أعلاها).'],['plus','مرّر للأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.'],['ok','اضغط <b>«إضافة»</b> في الزاوية العليا، فتظهر أيقونة «ممهّد».']]
+  :AND?[['dots','اضغط على قائمة المتصفح <b>⋮</b> في الأعلى.'],['plus','اختر <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>.'],['ok','اضغط <b>«تثبيت»</b>، فتظهر أيقونة «ممهّد».']]
+  :[['phone','افتح هذا الرابط على هاتفك لتثبيته على الشاشة الرئيسية.'],['bar','أو على الحاسوب: اضغط أيقونة <b>التثبيت</b> في شريط العنوان (Chrome أو Edge).'],['ok','اضغط <b>«تثبيت»</b>.']];
+ document.getElementById('gsteps').innerHTML=steps.map(([k,t],i)=>`<li><b class="gn">${i+1}</b><span>${t}</span>${svg(k)}</li>`).join('');
+ document.getElementById('gnote').textContent=IOS?'ملاحظة: إذا فتحت الرابط من داخل تطبيق آخر (مثل إنستغرام)، افتحه أولًا في Safari.':'';
+ document.getElementById('ginstall').hidden=!deferred;
+}
+let lastFocus=null;
+function open(){lastFocus=document.activeElement;fill();G.hidden=false;document.getElementById('gdone').focus()}
+function close(){G.hidden=true;try{localStorage.setItem('mm_guide','1')}catch{}if(lastFocus&&lastFocus.focus)lastFocus.focus()}
+function note(m){const t=document.getElementById('toast');if(!t)return;t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,3200)}
+async function share(){const url=location.origin+location.pathname;const data={title:'ممهّد · دفتر القائد الكشفي',text:'افتح «ممهّد» وثبّته على هاتفك:',url};
+ if(navigator.share){try{await navigator.share(data)}catch{}return}
+ try{await navigator.clipboard.writeText(url);note('تم نسخ الرابط، أرسله للقادة')}catch{prompt('انسخ الرابط:',url)}}
+document.getElementById('gdone').onclick=close;
+document.getElementById('gshare').onclick=share;
+document.getElementById('ginstall').onclick=async()=>{if(!deferred)return;deferred.prompt();try{const r=await deferred.userChoice;if(r.outcome==='accepted')close()}catch{}deferred=null;fill()};
+G.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+window.mmGuide=open;window.mmShare=share;window.mmStandalone=STANDALONE;
+addEventListener('mm-splash-done',()=>{let seen=false;try{seen=localStorage.getItem('mm_guide')==='1'}catch{}if(!STANDALONE&&!seen&&(IOS||AND))open()});
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}</script>
+<script>{const sp=document.getElementById('splash');if(sp){let d=0;const hide=()=>{if(d)return;d=1;sp.classList.add('out');setTimeout(()=>{sp.remove();dispatchEvent(new Event('mm-splash-done'))},550)};sp.addEventListener('click',hide);const go=()=>{requestAnimationFrame(()=>sp.classList.add('go'));setTimeout(hide,3400)};if(document.readyState==='complete')go();else addEventListener('load',go);setTimeout(hide,9000)}}</script>
 <div id="root"><div class="wrap"><div class="empty" style="margin-top:40px"><b>ممهّد</b>جارٍ التحميل…</div></div></div>
 <div id="modal" hidden></div>
 <div id="toast" hidden role="status"></div>
@@ -228,43 +313,44 @@ function scarf(u){const id='s'+(++sid),a=u.c1,b=u.c2,d=shade(a,.18);
  +rope('M72 34 C74 84 96 124 116 150','L')+rope('M168 34 C166 84 144 124 124 150','R')
  +`<ellipse cx="120" cy="174" rx="16" ry="4" fill="#2B1A10" opacity=".2"/><rect x="109" y="140" width="22" height="30" rx="6" fill="url(#${id}w)" stroke="#120C08" stroke-width="3"/><path d="M114 145 L114 165" stroke="#7A685B" stroke-width="2.5" stroke-linecap="round"/></svg>`}
 
-const S={db:null,user:null,me:null,owner:false,status:'loading',locks:{},heads:{},hl:{},requests:[],ok:{},view:'home',unit:null,tab:'home',members:[],meetings:[],programs:[],equipment:[],patrols:[],points:[],q:'',unsub:[],sheet:null,gf:''};
+const S={owner:false,status:'loading',heads:{},view:'home',unit:null,tab:'home',members:[],meetings:[],programs:[],equipment:[],patrols:[],points:[],q:'',unsub:[],sheet:null,gf:''};
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,3200)}
-async function w(fn,ok){try{await fn();if(ok)toast(ok)}catch(e){const c=e&&e.code;toast(c==='invalid_argument'?'لا تملك صلاحية التعديل هنا. اطلب من مسؤول التطبيق منحك صلاحية التعديل.':c==='quota_exceeded'?'امتلأت مساحة التخزين، يرجى حذف بعض البيانات القديمة.':'حدث خطأ، يرجى المحاولة مجددًا.')}}
-const col=n=>S.db.collection(n);
-try{S.ok=JSON.parse(localStorage.getItem('mm_ok')||'{}')||{}}catch{S.ok={}}
-const saveOk=()=>{try{localStorage.setItem('mm_ok',JSON.stringify(S.ok))}catch{}};
-/* كلمة السر الفعّالة: الأحدث بين كلمة صاحب التطبيق وكلمة القائد المسؤول المعيَّن للفرقة */
-/* كلمات السر ثابتة داخل التطبيق (طلب علي): محفوظة مشفّرة، وما حدا بيغيّرها من جوّا التطبيق */
-const FIXED={"baraem":{"salt":"e764c179f4ab9c5b5de5fd29","hash":"335913487cb9e4ac6096477ecaab6235dc081ef904c4a4e26f1aa58f75b22704"},"ashbal":{"salt":"0312260929f05d5aabedbeea","hash":"2499596c1987d4fc9f2389e034f6126b6baa559a4d1ee6ddfa0045da3b226e40"},"akbar":{"salt":"94d13bf956b933d04665b395","hash":"72d7915e1476f69c751fdaa2a09ffe68433ca31c07fcf76dcd06183c5b0f4190"},"bahhara":{"salt":"4d7e87eac990860e8b5e48ca","hash":"e503a8bbab4712ec7c4002d623dbf5991b7fab2a1abcc02c08ca04451dc8bdf1"},"bariyya":{"salt":"9db57ac4f753c1995e352c65","hash":"f169566841a4cc6954523f8bb8c0423439d2484e7130c7d3f3b7892d20046651"},"jawwala":{"salt":"4f0f9d9c218e6599772f5591","hash":"79ac6b755e2ab104cd77d9f6a84809c6248b1b86855d8ae760ad61fdcab50021"}};
-function eff(k){return FIXED[k]||null}
-const isHead=k=>!!S.me&&S.heads[k]?.uid===S.me;
-const canOpen=k=>{const h=eff(k)?.hash;return h?S.ok[k]===h:S.owner};
+async function w(fn,ok){try{await fn();if(ok)toast(ok)}catch(e){const c=e&&e.code;toast(c==='permission-denied'?'لا تملك صلاحية التعديل هنا، يرجى تسجيل الدخول مجددًا.':c==='resource-exhausted'?'امتلأت مساحة التخزين، يرجى حذف بعض البيانات القديمة.':'حدث خطأ، يرجى المحاولة مجددًا.')}}
+
+/* ---------- Firebase ----------
+   كل فرقة إلها حساب بـ Firebase Auth: {unit}@mumahhid.app، ومسؤول التطبيق owner@mumahhid.app.
+   كل حساب إلو نسخة Firebase لحالو (app باسم الفرقة)، فالجهاز بيضلّ متذكّر كذا فرقة سوا.
+   الحماية بـ firestore.rules: كل حساب ما بيقرا ولا بيكتب إلا داتا فرقته. */
+const CFG=window.FIREBASE_CONFIG;
+const EMAIL=k=>k+'@mumahhid.app';
+const KEYS=[...UNITS.map(u=>u.k),'owner'];
+const APPS={},AU={};
+const app=k=>APPS[k]||(APPS[k]=firebase.initializeApp(CFG,k));
+const fs=k=>app(k).firestore();
+const col=n=>fs(S.unit).collection(n);
+const canOpen=k=>!!AU[k];
 /* كلمة السر بتنقبل مهما كان شكل الهمزة أو التاء المربوطة أو الأرقام */
 const norm=p=>String(p||'').trim().toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\s+/g,'');
-async function H(salt,pw){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+'|'+norm(pw)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+/* كلمة السر يللي بتنبعت لـ Firebase: SHA-256 لكلمة السر بعد norm. نفس الدالة بـ setup.html */
+async function derive(pw){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mumahhid|'+norm(pw)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 
 function route(){const h=location.hash.slice(1);
- if(h==='admin'&&S.owner){S.view='admin';setUnit(null)}
+ if(h==='admin'){if(S.owner){S.view='admin'}else{S.view='login';S.loginUnit='owner'}setUnit(null)}
  else if(h.startsWith('u-')&&U(h.slice(2))){const k=h.slice(2);if(canOpen(k)){S.view='unit';setUnit(k)}else{S.view='login';S.loginUnit=k;setUnit(null)}}
  else{S.view='home';setUnit(null)}
  render();scrollTo(0,0)}
 function go(h){if(location.hash.slice(1)===h)route();else location.hash=h}
 function setUnit(k){if(k===S.unit)return;S.unit=k;S.slide=0;S.unsub.forEach(f=>f());S.unsub=[];S.members=[];S.meetings=[];S.programs=[];S.equipment=[];S.patrols=[];S.points=[];S.tab='home';
- if(!k||!S.db)return;
+ if(!k||!AU[k])return;
  for(const c of ['members','meetings','programs','equipment','patrols','points'])S.unsub.push(col(c).where('unitId','==',k).onSnapshot(s=>{S[c]=s.docs.map(d=>({id:d.id,...d.data()}));render()},err))}
-function err(e){if(e&&e.code==='revoked')S.status='nodb';else toast('تعذّر جلب المعلومات، يرجى تحديث الصفحة.');render()}
+function err(e){toast(e&&e.code==='permission-denied'?'لا تملك صلاحية الاطلاع على هذه المعلومات.':'تعذّر جلب المعلومات، يرجى تحديث الصفحة.');render()}
 
 (async()=>{
+ if(!CFG||typeof firebase==='undefined'){S.status=CFG?'slow':'noconfig';render();return}
  const tm=setTimeout(()=>{if(S.status==='loading'){S.status='slow';render()}},10000);
- const db=await claude.use('db');const user=await claude.use('user');
- if(!db){clearTimeout(tm);S.status='nodb';render();return}
- S.db=db;S.user=user;S.me=user?await user.id():null;S.owner=user?await user.isOwner():false;
- const after=()=>{if(S.status!=='ok')return;if((S.view==='unit'&&!canOpen(S.unit))||(S.view==='login'&&canOpen(S.loginUnit)))route();else render()};
- db.collection('heads').onSnapshot(s=>{S.heads={};s.docs.forEach(d=>S.heads[d.id]=d.data());after()},err);
- db.collection('hl').onSnapshot(s=>{S.hl={};s.docs.forEach(d=>S.hl[d.id]=d.data());after()},err);
- db.collection('requests').onSnapshot(s=>{S.requests=s.docs.map(d=>({id:d.id,...d.data()}));after()},err);
- db.collection('locks').onSnapshot(s=>{clearTimeout(tm);S.locks={};s.docs.forEach(d=>S.locks[d.id]=d.data());if(S.status!=='ok'){S.status='ok';route()}else after()},e=>{clearTimeout(tm);err(e)});
+ const after=()=>{if(S.status!=='ok')return;if((S.view==='unit'&&!canOpen(S.unit))||(S.view==='login'&&(S.loginUnit==='owner'?S.owner:canOpen(S.loginUnit))))route();else render()};
+ await Promise.all(KEYS.map(k=>new Promise(res=>{let first=true;app(k).auth().onAuthStateChanged(u=>{AU[k]=u||null;if(k==='owner')S.owner=!!u;if(first){first=false;res()}else after()})})));
+ fs('owner').collection('heads').onSnapshot(s=>{clearTimeout(tm);S.heads={};s.docs.forEach(d=>S.heads[d.id]=d.data());if(S.status!=='ok'){S.status='ok';route()}else render()},e=>{clearTimeout(tm);if(S.status!=='ok'){S.status='ok';route()}err(e)});
 })();
 window.addEventListener('hashchange',()=>{if(S.status==='ok')route()});
 
@@ -291,23 +377,22 @@ addEventListener('resize',applySlide);
 function theme(u){const r=document.documentElement.style;const t=u||{band:'#2B1A10',bink:'#FFFFFF',acc:'#F26A1B',tint:'#FFF3EA'};for(const k of ['band','bink','acc','tint'])r.setProperty('--'+k,t[k])}
 function render(){
  const root=$('#root');sid=0;
- if(S.status!=='ok'){theme(null);root.innerHTML=`<div class="wrap"><div class="empty" style="margin-top:40px">${S.status==='nodb'?'<b>يجب تسجيل الدخول إلى حسابك</b>افتح الصفحة على claude.ai بعد تسجيل الدخول إلى حسابك، كي تُحفظ المعلومات وتُشارَك مع القادة.':S.status==='slow'?'<b>تعذّر الوصول إلى المعلومات حاليًا</b>تأكّد من اتصالك بالإنترنت وحاول مجددًا.':'<b>ممهّد</b>جارٍ التحميل…'}</div></div>`;return}
+ if(S.status!=='ok'){theme(null);root.innerHTML=`<div class="wrap"><div class="empty" style="margin-top:40px">${S.status==='noconfig'?'<b>التطبيق قيد التجهيز</b>لم تُربط قاعدة البيانات بعد. يرجى المحاولة لاحقًا.':S.status==='slow'?'<b>تعذّر الوصول إلى المعلومات حاليًا</b>تأكّد من اتصالك بالإنترنت وحاول مجددًا.':'<b>ممهّد</b>جارٍ التحميل…'}</div></div>`;return}
  if(S.view==='unit')return unitView(root);
  theme(S.view==='login'?U(S.loginUnit):null);
  root.innerHTML=S.view==='admin'?adminView():S.view==='login'?loginView():homeView();hookPhoto();
 }
 function homeView(){
- return `<header class="hhead">${photoBlock(HOMEPH,'#F26A1B')}<div class="wrap hrow"><div class="logo">${scarf(BRAND)}</div><div><h1>ممهّد</h1><p>دفتر القائد الكشفي</p></div>${S.owner?`<button class="btn adm" data-go="admin">إدارة الفرق${UNITS.some(u=>!eff(u.k)?.hash)?' (توجد فرق بلا كلمة سر)':''}</button>`:''}</div>
+ return `<header class="hhead">${photoBlock(HOMEPH,'#F26A1B')}<div class="wrap hrow"><div class="logo">${scarf(BRAND)}</div><div><h1>ممهّد</h1><p>دفتر القائد الكشفي</p></div>${S.owner?`<button class="btn adm" data-go="admin">إدارة الفرق</button>`:''}</div>
  </header>
- <div class="wrap"><h2 class="pick">اختر فرقتك</h2><div class="tabs">${UNITS.map(u=>`<button class="tabrow" data-go="u-${u.k}" aria-label="فرقة ${u.n}" style="--c:${u.row||u.band};--t:${u.tint}"><i></i><span class="sc2">${scarf(u)}</span><b>${u.n}${S.heads[u.k]?.name?`<small>القائد المسؤول: ${esc(S.heads[u.k].name)}</small>`:''}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6 L9 12 L15 18"/></svg></button>`).join('')}</div></div>`}
+ <div class="wrap"><h2 class="pick">اختر فرقتك</h2><div class="tabs" style="padding-bottom:18px">${UNITS.map(u=>`<button class="tabrow" data-go="u-${u.k}" aria-label="فرقة ${u.n}" style="--c:${u.row||u.band};--t:${u.tint}"><i></i><span class="sc2">${scarf(u)}</span><b>${u.n}${S.heads[u.k]?.name?`<small>القائد المسؤول: ${esc(S.heads[u.k].name)}</small>`:''}</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6 L9 12 L15 18"/></svg></button>`).join('')}</div>
+ <div class="acts" style="justify-content:center;padding-bottom:60px">${window.mmStandalone?'':'<button class="btn ghost sm" data-act="install">تثبيت التطبيق على الهاتف</button>'}<button class="btn ghost sm" data-act="share">مشاركة التطبيق</button>${S.owner?'':'<button class="btn ghost sm" data-go="admin">دخول مسؤول التطبيق</button>'}</div></div>`}
 
-function loginView(){const u=U(S.loginUnit);const has=!!eff(u.k)?.hash;
- const body=has?`<p class="meta">أدخل كلمة سر فرقة ${u.n} للمتابعة.</p><form id="lf"><label for="lp">كلمة السر</label><input id="lp" type="password" required autocomplete="current-password"><button class="btn" style="width:100%;margin-top:14px" type="submit">دخول</button></form>`:
-  `<p>لم يُعيّن مسؤول التطبيق كلمة سر لهذه الفرقة بعد.</p>`;
- return `<div class="wrap"><div class="login">${scarf(u)}<h2>فرقة ${u.n}</h2>${body}<div class="row" style="justify-content:center"><button class="btn ghost sm" data-go="home">← العودة إلى الفرق</button></div></div></div>`}
+function loginView(){const own=S.loginUnit==='owner',u=own?BRAND:U(S.loginUnit);
+ return `<div class="wrap"><div class="login">${scarf(u)}<h2>${own?'مسؤول التطبيق':'فرقة '+u.n}</h2><p class="meta">${own?'أدخل كلمة سر مسؤول التطبيق للمتابعة.':'أدخل كلمة سر فرقة '+u.n+' للمتابعة.'}</p><form id="lf"><label for="lp">كلمة السر</label><input id="lp" type="password" required autocomplete="current-password"><button class="btn" style="width:100%;margin-top:14px" type="submit">دخول</button></form><div class="row" style="justify-content:center"><button class="btn ghost sm" data-go="home">← العودة إلى الفرق</button></div></div></div>`}
 
 function unitView(root){const u=U(S.unit);theme(u);const avg=recentAvg();
- root.innerHTML=`<header class="band" style="background:${u.dark};--bink:#F3E6C8;--acc:#F3E6C8;padding-top:0">${photoBlock(u.photos,u.dark)}<div class="wrap"><div class="bandtop" style="margin-top:6px">${scarf(u)}<div><p>ممهّد</p><h1>فرقة ${u.n}</h1></div><button class="back" data-go="home">كل الفرق ←</button>${eff(S.unit)?.hash?'<button class="back" style="margin-inline-start:0" data-act="lock">خروج</button>':''}</div>
+ root.innerHTML=`<header class="band" style="background:${u.dark};--bink:#F3E6C8;--acc:#F3E6C8;padding-top:0">${photoBlock(u.photos,u.dark)}<div class="wrap"><div class="bandtop" style="margin-top:6px">${scarf(u)}<div><p>ممهّد</p><h1>فرقة ${u.n}</h1></div><button class="back" data-go="home">كل الفرق ←</button><button class="back" style="margin-inline-start:0" data-act="lock">خروج</button></div>
  <div class="ustats"><div><b>${S.members.length}</b><span>عنصر</span></div><div><b>${avg==null?'—':avg+'%'}</b><span>الحضور (آخر ٤ اجتماعات)</span></div><div><b>${S.programs.filter(p=>!p.done&&p.date>=today()).length}</b><span>فقرة قادمة في البرنامج</span></div></div></div></header>
  <nav aria-label="أقسام الفرقة"><div class="wrap">${TABS.filter(([k])=>k!=='comp'||hasP()).map(([k,l])=>`<button data-tab="${k}" aria-current="${k===S.tab}">${ico(k)}<span>${l}</span></button>`).join('')}</div></nav>
  <main><div class="wrap">${({home,members,att,prog,badges,gear,comp}[S.tab]||home)()}</div></main>`;
@@ -335,13 +420,8 @@ function statCard(){const ym=S.statM||today().slice(0,7);const a=monthStats(ym),
  <div class="sgrid"><div><span class="meta">الأنشطة</span><b class="big">${a.progs}</b><span class="meta">المنفّذ منها: ${a.done}</span>${delta(a.progs,b.progs,'')}</div><div><span class="meta">نسبة الحضور</span><b class="big">${a.att==null?'—':a.att+'%'}</b><span class="meta">${a.meets} ${a.meets===1?'اجتماع':'اجتماعات'}</span>${delta(a.att,b.att,'%')}</div></div>
  <div style="margin-top:12px"><span class="meta">الأنشطة حسب النوع</span>${a.byT.map(([t,c])=>`<div style="margin-top:6px"><div style="display:flex;justify-content:space-between"><span>${t}</span><span class="meta">${c}</span></div><div class="meter"><i style="width:${Math.round(c/mx*100)}%;background:var(--band)"></i></div></div>`).join('')}</div></div>`}
 
-function headPanel(){const k=S.unit,hd=S.heads[k],r=S.requests.find(x=>x.id===S.me);const mine=r&&r.kind==='head'&&r.unit===k;
- let body;
- if(isHead(k))body=`<p style="margin:4px 0 0">أنت القائد المسؤول عن هذه الفرقة.</p>`;
- else if(S.owner)body=`<p style="margin:4px 0 0">${hd?'القائد المسؤول: <b>'+esc(hd.name)+'</b>':'لم يُعيَّن قائد مسؤول لهذه الفرقة بعد.'}</p><div class="acts"><button class="btn ghost sm" data-go="admin">إدارة القادة المسؤولين</button></div>`;
- else if(mine)body=`<p style="margin:4px 0 0">طلبك لتكون القائد المسؤول قيد المراجعة لدى مسؤول التطبيق.</p>`;
- else body=`<p style="margin:4px 0 0">${hd?'القائد المسؤول: <b>'+esc(hd.name)+'</b>':'لم يُعيَّن قائد مسؤول لهذه الفرقة بعد.'}</p>${S.me&&!hd?'<div class="acts"><button class="btn ghost sm" data-act="askHead">طلب تعيينك قائدًا مسؤولًا</button></div>':''}`;
- return `<div class="card" style="margin-top:12px"><span class="meta">القائد المسؤول عن الفرقة</span>${body}</div>`}
+function headPanel(){const hd=S.heads[S.unit];
+ return `<div class="card" style="margin-top:12px"><span class="meta">القائد المسؤول عن الفرقة</span><p style="margin:4px 0 0">${hd?.name?'القائد المسؤول: <b>'+esc(hd.name)+'</b>':'لم يُعيَّن قائد مسؤول لهذه الفرقة بعد.'}</p>${S.owner?'<div class="acts"><button class="btn ghost sm" data-go="admin">إدارة القادة المسؤولين</button></div>':''}</div>`}
 
 /* ---------- الطلائع (البحارة والبرية بس) ---------- */
 const PATROL_UNITS=['bahhara','bariyya'];
@@ -421,14 +501,13 @@ function gear(){
  ${list.length?`<table class="stack"><thead><tr><th>الغرض</th><th>العدد</th><th>الحالة</th><th>مع من</th><th>ملاحظات</th><th></th></tr></thead><tbody>${list.map(e=>`<tr><td><b>${esc(e.name)}</b></td><td class="n">${esc(e.qty)}</td><td>${ct(e.cond)}</td><td>${esc(e.holder||'في المقر')}</td><td>${esc(e.notes||'')}</td><td><div class="acts" style="margin:0"><button class="btn ghost sm" data-act="editGear" data-id="${esc(e.id)}">تعديل</button><button class="btn ghost sm" data-act="delGear" data-id="${esc(e.id)}">حذف</button></div></td></tr>`).join('')}</tbody></table>`:'<div class="empty"><b>لا توجد أغراض مسجّلة</b>أضف الخيم والحبال والعدّة…</div>'}`}
 
 function adminView(){
- const card=u=>{const l=eff(u.k),hd=S.heads[u.k],rq=S.requests.filter(r=>r.kind==='head'&&r.unit===u.k&&r.id!==hd?.uid);
-  return `<div class="card"><div style="display:flex;gap:14px;align-items:center"><div style="width:76px;flex:none">${scarf(u)}</div><div style="flex:1"><h3>${u.n}</h3>${l?.hash?`<span class="tag ok">كلمة السر مُعيّنة</span>${l.at?`<div class="meta" style="margin-top:4px">آخر تغيير: ${esc(new Date(l.at).toLocaleDateString('ar-LB'))}${l.unit?' (من القائد المسؤول)':''}</div>`:''}`:'<span class="tag warn">لا توجد كلمة سر</span>'}</div></div>
-  <div style="border-top:1px solid var(--line);margin-top:12px;padding-top:10px"><span class="meta">القائد المسؤول</span>${hd?`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><b>${esc(hd.name)}</b><button class="btn ghost sm" data-act="rmHead" data-id="${u.k}">إلغاء التعيين</button></div>`:'<div>لم يُعيَّن بعد</div>'}
-  ${rq.map(r=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;background:var(--orgs);border-radius:10px;padding:8px 10px"><span>طلب من <b>${esc(r.name)}</b></span><span class="acts" style="margin:0"><button class="btn org sm" data-act="okHead" data-id="${esc(r.id)}">تعيين</button><button class="btn ghost sm" data-act="noHead" data-id="${esc(r.id)}">رفض</button></span></div>`).join('')}</div></div>`};
- return `<div class="wrap"><div class="hero">${scarf(BRAND).replace('<svg','<svg width="64" height="64"')}<div><h1 style="font-size:40px">إدارة الفرق</h1><p>كلمات السر والقادة المسؤولون عن الفرق.</p></div><button class="btn ghost adm" data-go="home">كل الفرق ←</button></div>
+ const card=u=>{const hd=S.heads[u.k];
+  return `<div class="card"><div style="display:flex;gap:14px;align-items:center"><div style="width:76px;flex:none">${scarf(u)}</div><div style="flex:1"><h3>${u.n}</h3><span class="meta">القائد المسؤول</span><div><b>${hd?.name?esc(hd.name):'لم يُعيَّن بعد'}</b></div></div></div>
+  <div class="acts"><button class="btn ghost sm" data-act="setHead" data-id="${u.k}">${hd?.name?'تغيير القائد المسؤول':'تعيين قائد مسؤول'}</button>${hd?.name?`<button class="btn ghost sm" data-act="rmHead" data-id="${u.k}">إلغاء التعيين</button>`:''}</div></div>`};
+ return `<div class="wrap"><div class="hero">${scarf(BRAND).replace('<svg','<svg width="64" height="64"')}<div><h1 style="font-size:40px">إدارة الفرق</h1><p>القادة المسؤولون عن الفرق.</p></div><button class="btn ghost adm" data-go="home">كل الفرق ←</button><button class="btn ghost" data-act="ownerOut">خروج</button></div>
  <div class="strip" aria-hidden="true"></div>
  <div class="grid">${UNITS.map(card).join('')}</div>
- <div class="card" style="margin:18px 0 60px"><h3>كيف يعمل النظام؟</h3><p style="margin:6px 0 0">لكل فرقة كلمة سر. يضغط القائد على فولار فرقته ثم يُدخل كلمة السر، وتُطلب منك أنت أيضًا. يمكن لأي قائد داخل الفرقة أن يطلب تعيينه قائدًا مسؤولًا من صفحة «نظرة عامة»، فيصلك الطلب هنا. كلمات السر ثابتة داخل التطبيق، ولا يمكن لأي قائد تغييرها.</p><p class="meta" style="margin:8px 0 0">تُحفظ كلمات السر مشفّرة. تنبيه: كلمة السر تنظّم الدخول بين الفرق، لكنها ليست حماية أمنية كاملة.</p></div></div>`}
+ <div class="card" style="margin:18px 0 60px"><h3>كيف يعمل النظام؟</h3><p style="margin:6px 0 0">لكل فرقة كلمة سر خاصة بها. يضغط القائد على فولار فرقته ثم يُدخل كلمة السر، ولا يستطيع الاطلاع إلا على معلومات فرقته. لا يمكن تغيير كلمات السر من داخل التطبيق.</p></div></div>`}
 
 /* ---------- modal ---------- */
 function field(f,v){const id='f_'+f.k;const l=`<label for="${id}">${esc(f.label)}${f.req?' *':''}</label>`;
@@ -473,7 +552,11 @@ const strip=x=>{const {id,...r}=x;return r};
 const add=(k,o)=>w(()=>col(k).add({...o,unitId:S.unit,createdAt:Date.now()}),'تم الحفظ');
 const put=(k,x,o)=>w(()=>col(k).doc(x.id).set({...strip(x),...o}),'تم الحفظ');
 
-document.addEventListener('submit',async e=>{if(e.target.id!=='lf')return;e.preventDefault();const k=S.loginUnit,l=eff(k);const pw=$('#lp').value;if(!l?.hash)return;let h;try{h=await H(l.salt,pw)}catch{return toast('المتصفح لا يدعم التشفير، يرجى استخدام متصفح آخر')}if(h===l.hash){S.ok[k]=h;saveOk();route()}else{toast('كلمة السر غير صحيحة');$('#lp').value='';$('#lp').focus()}});
+document.addEventListener('submit',async e=>{if(e.target.id!=='lf')return;e.preventDefault();const k=S.loginUnit,pw=$('#lp').value,b=e.target.querySelector('button');if(!pw)return;
+ let p;try{p=await derive(pw)}catch{return toast('المتصفح لا يدعم التشفير، يرجى استخدام متصفح آخر')}
+ b.disabled=true;
+ try{const r=await app(k).auth().signInWithEmailAndPassword(EMAIL(k),p);AU[k]=r.user;if(k==='owner')S.owner=true;route()}
+ catch(er){const c=er&&er.code;toast(c==='auth/network-request-failed'?'تعذّر الاتصال، تأكّد من اتصالك بالإنترنت.':c==='auth/too-many-requests'?'محاولات كثيرة، يرجى الانتظار قليلًا ثم المحاولة مجددًا.':'كلمة السر غير صحيحة');b.disabled=false;const l=$('#lp');if(l){l.value='';l.focus()}}});
 document.addEventListener('click',async e=>{
  const t=e.target.closest('[data-go],[data-tab],[data-act]');if(!t)return;
  if(t.dataset.go)return go(t.dataset.go);
@@ -482,14 +565,13 @@ document.addEventListener('click',async e=>{
  if(a==='close')return closeM();
  if(a==='slide'){S.slide=+t.dataset.i;S.manual=Date.now();return applySlide()}
  if(a==='statPrev'||a==='statNext'){S.statM=shiftM(S.statM||today().slice(0,7),a==='statPrev'?-1:1);return render()}
- if(a==='askHead')return form('طلب تعيين قائد مسؤول',[{k:'name',label:'اسمك الكامل',req:1}],{},o=>w(()=>S.db.doc('requests/'+S.me).set({name:o.name,unit:S.unit,kind:'head',at:Date.now()}),'تم إرسال الطلب'));
- if(a==='okHead'){const r=S.requests.find(x=>x.id===id);return w(async()=>{const old=Object.keys(S.heads).find(k=>S.heads[k].uid===r.id&&k!==r.unit);if(old)await S.db.doc('heads/'+old).delete();await S.db.doc('heads/'+r.unit).set({uid:r.id,name:r.name,at:Date.now()});await S.db.doc('requests/'+r.id).delete()},'تم تعيين '+r.name+' قائدًا مسؤولًا عن فرقة '+(U(r.unit)?.n||''))}
- if(a==='noHead'){const r=S.requests.find(x=>x.id===id);return ask('سيتم رفض طلب '+r.name+'.',()=>w(()=>S.db.doc('requests/'+r.id).delete(),'تم رفض الطلب'))}
- if(a==='rmHead'){const hd=S.heads[id];return ask('سيتم إلغاء تعيين '+hd.name+' قائدًا مسؤولًا عن فرقة '+U(id).n+'.',()=>w(()=>S.db.doc('heads/'+id).delete(),'تم إلغاء التعيين'))}
- if(a==='headPw'){const u=U(S.unit);return form('كلمة سر فرقة '+u.n,[{k:'pw',label:'كلمة السر الجديدة (٤ أحرف أو أكثر)',req:1}],{},async o=>{if(o.pw.length<4)return toast('يجب أن تتكوّن كلمة السر من ٤ أحرف أو أكثر');const salt=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');const hash=await H(salt,o.pw);const prev=S.ok[u.k];S.ok[u.k]=hash;saveOk();await w(async()=>{try{await S.db.doc('hl/'+S.me).set({unit:u.k,salt,hash,at:Date.now()})}catch(e){S.ok[u.k]=prev;saveOk();throw e}},'تم حفظ كلمة سر فرقة '+u.n)})}
+ if(a==='install')return window.mmGuide&&mmGuide();
+ if(a==='share')return window.mmShare&&mmShare();
+ if(a==='setHead'){const u=U(id);return form('القائد المسؤول عن فرقة '+u.n,[{k:'name',label:'الاسم الكامل',req:1}],{name:S.heads[id]?.name||''},o=>w(()=>fs('owner').doc('heads/'+id).set({name:o.name,at:Date.now()}),'تم تعيين '+o.name+' قائدًا مسؤولًا عن فرقة '+u.n))}
+ if(a==='rmHead'){const hd=S.heads[id];return ask('سيتم إلغاء تعيين '+hd.name+' قائدًا مسؤولًا عن فرقة '+U(id).n+'.',()=>w(()=>fs('owner').doc('heads/'+id).delete(),'تم إلغاء التعيين'))}
+ if(a==='ownerOut'){await app('owner').auth().signOut();AU.owner=null;S.owner=false;return go('home')}
  if(a==='promote'){const m=find('members',id),p=promo(m);if(!p?.next)return;return ask('سيتم نقل '+m.name+' إلى فرقة '+p.next.n+' مع معلوماته وشاراته.',()=>w(()=>col('members').doc(m.id).set({...strip(m),unitId:p.next.k,promotedAt:Date.now(),from:S.unit,patrol:'',role:'عنصر'}),'تم ترفيع '+m.name+' إلى فرقة '+p.next.n))}
- if(a==='lock'){delete S.ok[S.unit];saveOk();return go('home')}
- if(a==='setPw'){const u=U(id);return form('كلمة سر '+u.n,[{k:'pw',label:'كلمة السر الجديدة (٤ أحرف أو أكثر)',req:1}],{},async o=>{if(o.pw.length<4)return toast('يجب أن تتكوّن كلمة السر من ٤ أحرف أو أكثر');const salt=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');const hash=await H(salt,o.pw);await w(()=>S.db.doc('locks/'+u.k).set({salt,hash,at:Date.now()}),'تم حفظ كلمة سر فرقة '+u.n)})}
+ if(a==='lock'){const k=S.unit;setUnit(null);try{await app(k).auth().signOut()}catch{}AU[k]=null;return go('home')}
  if(a==='addMem')return form('عنصر جديد',memFields(),{role:'عنصر'},async o=>{await demote(o,null);return add('members',{...o,badges:[]})});
  if(a==='togFile'){const m=find('members',id);if(m)return put('members',m,{file:!m.file});return}
  if(a==='addPts'){const names=pnames();return form('إضافة نقاط',[{k:'patrol',label:'الطليعة',type:'selectv',opts:names.map((n,i)=>[String(i),n])},{k:'item',label:'البند',type:'selectv',opts:PITEMS.map(x=>[x.k,`${x.n} (+${x.p})`])},{k:'qty',label:'عدد العناصر (لدعاء كميل والاستقطاب فقط)',type:'number'},{k:'amount',label:'النقاط للزيادة أو الخصم (للبند الأخير فقط، وللخصم اكتب رقمًا بإشارة ناقص مثل -5)',type:'number'},{k:'date',label:'التاريخ',type:'dwheel',req:1,years:[new Date().getFullYear()-1,new Date().getFullYear()+1]},{k:'note',label:'ملاحظة (اختياري)'}],{patrol:'0',item:'good',qty:1,date:today()},o=>{const it=PITEMS.find(x=>x.k===o.item);if(!it)return;if(it.k==='free'){const v=Math.round(Number(o.amount)||0);if(!v)return toast('يرجى كتابة عدد النقاط للزيادة أو الخصم');return add('points',{patrol:o.patrol,item:'free',qty:1,pts:v,date:o.date,note:o.note})}

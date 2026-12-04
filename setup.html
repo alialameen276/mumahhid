@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>تجهيز حسابات ممهّد</title>
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=El+Messiri:wght@700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#F8F1E3;color:#2B1A10;font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;padding:24px 16px}
+main{max-width:480px;margin:auto}
+h1{font:700 30px/1.2 "El Messiri",serif;margin:0 0 4px}
+p{color:#5C4A3E;margin:0 0 14px}
+form{background:#FFFDF8;border:2px dashed #D9C7A8;border-radius:16px;padding:18px;margin-bottom:16px}
+h2{font:700 20px "El Messiri",serif;margin:0 0 8px}
+label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}
+input,select{font:16px "IBM Plex Sans Arabic",sans-serif;width:100%;min-height:44px;padding:10px 12px;border:1px solid #D9C7A8;border-radius:10px;background:#fff;color:#2B1A10}
+button{font:600 15px "IBM Plex Sans Arabic",sans-serif;margin-top:14px;width:100%;min-height:46px;border:0;border-radius:12px;background:#2B1A10;color:#fff;cursor:pointer}
+button:disabled{opacity:.5}
+#log{list-style:none;padding:0;margin:0}
+#log li{padding:8px 12px;border-radius:10px;margin-bottom:6px;background:#E3F4EA;color:#1F7A4C}
+#log li.bad{background:#FDE8E6;color:#B42318}
+</style>
+</head>
+<body>
+<main>
+<h1>تجهيز حسابات ممهّد</h1>
+<p>صفحة لمسؤول التطبيق فقط: إنشاء حساب لكل فرقة ولمسؤول التطبيق، أو تغيير كلمة السر.</p>
+<form id="mk">
+<h2>إنشاء حساب</h2>
+<label for="u1">الحساب</label><select id="u1"></select>
+<label for="p1">كلمة السر</label><input id="p1" type="password" required autocomplete="new-password">
+<label for="p2">تأكيد كلمة السر</label><input id="p2" type="password" required autocomplete="new-password">
+<button type="submit">إنشاء الحساب</button>
+</form>
+<form id="ch">
+<h2>تغيير كلمة السر</h2>
+<label for="u2">الحساب</label><select id="u2"></select>
+<label for="o3">كلمة السر الحالية</label><input id="o3" type="password" required autocomplete="current-password">
+<label for="p3">كلمة السر الجديدة</label><input id="p3" type="password" required autocomplete="new-password">
+<label for="p4">تأكيد كلمة السر الجديدة</label><input id="p4" type="password" required autocomplete="new-password">
+<button type="submit">تغيير كلمة السر</button>
+</form>
+<ul id="log" role="status"></ul>
+</main>
+<script>
+{
+const ACC=[['baraem','البراعم'],['ashbal','أشبال القاسم'],['akbar','أشبال علي الأكبر'],['bahhara','البحارة'],['bariyya','البرية'],['jawwala','الجوالة'],['owner','مسؤول التطبيق']];
+for(const id of ['u1','u2'])document.getElementById(id).innerHTML=ACC.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+const nameOf=k=>ACC.find(a=>a[0]===k)[1];
+const log=(m,bad)=>{const li=document.createElement('li');li.textContent=m;if(bad)li.className='bad';document.getElementById('log').prepend(li)};
+/* نفس norm وderive يللي بـ index.html: إذا تغيّروا هونيك لازم يتغيّروا هون */
+const norm=p=>String(p||'').trim().toLowerCase().replace(/[ً-ْـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/\s+/g,'');
+async function derive(pw){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('mumahhid|'+norm(pw)));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const msg=e=>({'auth/email-already-in-use':'الحساب موجود مسبقًا.','auth/operation-not-allowed':'إنشاء الحسابات مُعطّل. فعّل Email/Password وخيار إنشاء الحسابات في Firebase.','auth/admin-restricted-operation':'إنشاء الحسابات مُعطّل في إعدادات Firebase.','auth/invalid-credential':'كلمة السر الحالية غير صحيحة.','auth/wrong-password':'كلمة السر الحالية غير صحيحة.','auth/network-request-failed':'تعذّر الاتصال بالإنترنت.'}[e&&e.code]||('حدث خطأ: '+(e&&e.code||e)));
+if(!window.FIREBASE_CONFIG){log('لم تُضف إعدادات Firebase بعد إلى firebase-config.js.',1);document.querySelectorAll('button').forEach(b=>b.disabled=true)}
+const auth=()=>{const a=firebase.apps.find(x=>x.name==='setup')||firebase.initializeApp(window.FIREBASE_CONFIG,'setup');return a.auth()};
+document.getElementById('mk').onsubmit=async e=>{e.preventDefault();const k=u1.value,a=p1.value,b=p2.value;
+ if(norm(a).length<4)return log('يجب أن تتكوّن كلمة السر من ٤ أحرف أو أكثر.',1);
+ if(norm(a)!==norm(b))return log('كلمتا السر غير متطابقتين.',1);
+ const btn=e.target.querySelector('button');btn.disabled=true;
+ try{await auth().createUserWithEmailAndPassword(k+'@mumahhid.app',await derive(a));await auth().signOut();log('تم إنشاء حساب '+nameOf(k)+'.');e.target.reset()}
+ catch(er){log(nameOf(k)+': '+msg(er),1)}btn.disabled=false};
+document.getElementById('ch').onsubmit=async e=>{e.preventDefault();const k=u2.value,o=o3.value,a=p3.value,b=p4.value;
+ if(norm(a).length<4)return log('يجب أن تتكوّن كلمة السر من ٤ أحرف أو أكثر.',1);
+ if(norm(a)!==norm(b))return log('كلمتا السر الجديدتان غير متطابقتين.',1);
+ const btn=e.target.querySelector('button');btn.disabled=true;
+ try{const r=await auth().signInWithEmailAndPassword(k+'@mumahhid.app',await derive(o));await r.user.updatePassword(await derive(a));await auth().signOut();log('تم تغيير كلمة سر '+nameOf(k)+'. سيُطلب من الأجهزة الأخرى تسجيل الدخول مجددًا.');e.target.reset()}
+ catch(er){log(nameOf(k)+': '+msg(er),1)}btn.disabled=false};
+}
+</script>
+</body>
+</html>
